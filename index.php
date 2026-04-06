@@ -1,22 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <form action="Controllers/controleurConnexion.php" method="POST">
-        <?php if(isset($error)): ?>
-            <p><?php echo $error; ?></p>
-        <?php endif; ?>
-        <label>Login</label><br></br>
-        <input type="text" name="login" required><br></br>
-         <label>password</label><br></br>
-        <input type="password" name ="password" required><br></br>
-        <button type="Submit" id="submit">submit</button>
+<?php
+session_start();
+require_once 'app/Config/config.php';
+require_once 'app/Config/database.php';
+require_once 'app/Config/session.php';
 
-    </form>
-    
-</body>
-</html>
+$page = $_GET['page'] ?? 'connexion'; // this ?? means if it dosen't exist use this default
+
+switch($page)
+{
+    case 'connexion':
+        require_once 'app/Controllers/controleurConnexion.php';
+        break;
+}
+?>

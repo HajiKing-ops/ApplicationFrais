@@ -13,7 +13,7 @@ try {
 
 }catch(PDOException $current_error)
 {
-    echo "Connection failed please try again later";
+    echo "Connection faile.".$current_error;
     error_log($current_error);
     exit;
 }

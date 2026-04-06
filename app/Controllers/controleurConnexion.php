@@ -1,8 +1,8 @@
 <?php 
-require_once "/app/Models/utilisateurModel.php";
-require_once '/app/config/database.php';
-require_once '/app/config/config.php';
-require_once '/app/config/session.php';
+require_once "app/Models/utilisateurModel.php";
+require_once 'app/config/database.php';
+require_once 'app/config/config.php';
+require_once 'app/config/session.php';
 
 
 if( is_logged_in())
@@ -19,24 +19,33 @@ if( is_logged_in())
     }
     if($_SERVER['REQUEST_METHOD'] == 'POST')
     {
-        control();
+        control($pdo);
     }
-function control()
+    else 
+        {
+            require_once 'app/View/connexion/formulaireConnexion.php';
+        }
+function control($pdo)
 {
-    $error = "Invalide email or password";
+    
 
-    $login = trim($_POST['email']);
+    $login = trim($_POST['login']);
     $password = trim($_POST['password']);
 
     if (empty($login) || empty($password))
         {
-            return $error;
+            $error = "Invalide email or password";
+            require_once 'app/View/connexion/formulaireConnexion.php';
+            return ;
+
         }
     $find = new UtilisateurModel($pdo);
     $res = $find -> findbylogin($login, $password);
     if($res == NULL)
         {
-            return $error;
+            $error = "Invalide email or password";
+            require_once 'app/View/connexion/formulaireConnexion.php';
+            return; 
         }
     else 
         {
