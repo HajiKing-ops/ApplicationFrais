@@ -1,21 +1,26 @@
 <?php
 
+    function redirect_to_page($page = 'connexion')
+    {
+        header("Location: index.php?page=$page");
+        exit();
+    }
+
     function is_logged_in()
     {
-        $has_loggin = false;
+        $has_login = false;
         if(isset($_SESSION['user_id']))
             {
-                $has_loggin = true;
+                $has_login = true;
             }
-        return $has_loggin;
+        return $has_login;
     }
 
     function require_login()
     {
         if (!is_logged_in())
             {
-                header("Location: /index.php");
-                exit();
+                redirect_to_page('connexion');
             }
     }
 
@@ -23,14 +28,12 @@
     {
         if(!is_logged_in())
             {
-                header("Location: /index.php");
-                exit;
+                redirect_to_page('connexion');
             }
 
         if($_SESSION['user_role'] != $role)
             {
-                header("Location: /index.php");
-                exit;
+                redirect_to_page('connexion');
             }
     }
     
@@ -42,7 +45,7 @@
                 return null;
             }
         return [
-            'user_id' => $_SESSION['user_id'],
+            'id' => $_SESSION['user_id'],
             'role' => $_SESSION['user_role'],
             'name' => $_SESSION['user_name']
         ];

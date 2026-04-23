@@ -11,5 +11,18 @@ switch($page)
     case 'connexion':
         require_once 'app/Controllers/controleurConnexion.php';
         break;
+
+    case 'saisirFrais':
+        require_once 'app/Controllers/controleurFrais.php';
+        break;
+
+    case 'listeFichers':
+        require_once 'app/View/listeFichers.php';
+        break;
+
+    default:
+        require_once 'app/Controllers/controleurConnexion.php';
+        break;
 }
+
 ?>

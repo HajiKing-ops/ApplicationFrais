@@ -4,7 +4,6 @@
 class UtilisateurModel {
     
     private $pdo;
-    private $find_V = false;
 
 
     public function __construct($pdo)
@@ -22,10 +21,14 @@ class UtilisateurModel {
             {
                 $hash = $user['mdp'];
                 $res = password_verify($password, $hash);
-                if(!$res)
+                if($res)
                     {       
-                        $user['role'] = 'visiteur';
-                        return $user; 
+                        return [
+                            'id' => $user['id_visiteur'],
+                            'prenom' => $user['prenom'],
+                            'nom' => $user['nom'],
+                            'role' => 'visiteur'
+                            ];
                     }
                 return null;
             }
@@ -36,14 +39,18 @@ class UtilisateurModel {
         $user   = $stmt -> fetch();   
         if(!$user)
             {
-                return $user;
+                return null;
             }
         $hash = $user['mdp'];
         $res = password_verify($password, $hash);
-        if(!$res)
+        if($res)
             {       
-                $user['role'] = 'Comptable';
-                return $user;  
+                return [
+                            'id' => $user['id'],
+                            'prenom' => $user['prenom'],
+                            'nom' => $user['nom'],
+                            'role' => 'comptable'
+                            ]; 
             }
         return null;
     }
