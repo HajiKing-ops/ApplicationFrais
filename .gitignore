@@ -1,0 +1,11 @@
+#vs code setting 
+.vscode/
+
+#Enviroment and config with sensitive data
+
+#setting files
+.DS_Store 
+Thumbs.db
+
+#PHP error logs 
+*.log
