@@ -20,3 +20,8 @@
     
 </body>
 </html>
+
+
+UPDATE visiteur
+SET mdp = '$2y$10$IwRgLmwlT1OpEvp75pSFLOGN.CFskzJgQTrb2Fv1089I5U0kI0ZuG'
+WHERE login = 'testuser';
