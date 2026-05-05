@@ -34,11 +34,12 @@ class FicheFraisModel {
 
     public function createfiche($idVisiteur, $mois)
     {
-        $req="insert into fiche_frais (id_visiteur,mois ,date_modif, id_Etat) values (:id_visiteur, now() ,:date_modif, :STATE_CREATE)";
+        $req="insert into fiche_frais (id_visiteur,mois ,date_modif, id_Etat) values (:id_visiteur, :mois ,:date_modif, :id_Etat)";
         $stmt = $this -> pdo -> prepare($req);
         $stmt -> bindParam(":id_visiteur",$idVisiteur);
         $stmt -> bindParam(":mois",$mois);
-        $stmt -> bindParam(":STATE_CREATE",STATE_CREATE);
+        $id_Etat  = 1;
+        $stmt -> bindParam(":id_Etat",$id_Etat);
         $date_modif  = date('Y-m-d');
         $stmt -> bindParam(":date_modif",$date_modif);
         $stmt -> execute();
@@ -46,11 +47,13 @@ class FicheFraisModel {
 
     public function closePreviousMois($idVisiteur, $moisPrecedent)
     {
-        $req = "update fiche_frais set id_Etat = :STATE_CLOSED where id_visiteur = :idVisiteur and mois = :moisPrecedent and id_Etat = 1";
+        $req = "update fiche_frais set id_Etat = :id_Etat where id_visiteur = :idVisiteur and mois = :moisPrecedent and id_Etat = 1";
         $stmt = $this -> pdo -> prepare($req);
         $stmt -> bindParam(":idVisiteur", $idVisiteur);
         $stmt -> bindParam(":moisPrecedent", $moisPrecedent);
-        $stmt -> bindParam(":STATE_CLOSED", STATE_CLOSED);
+        $id_Etat = 2;
+        $stmt -> bindParam(":id_Etat", $id_Etat);
+        $stmt -> execute();
 
     }
 

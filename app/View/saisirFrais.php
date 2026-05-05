@@ -7,7 +7,7 @@
     <title>ETAT DE FRAIS ENGAGES</title>
 </head>
 <body>
-    <form action="" METHOD="POST">
+    <form action="index.php?page=saisirFrais" METHOD="POST">
         <div>
             <h1>ETAT DE FRAIS ENGAGES</h1>
         </div>
@@ -19,20 +19,23 @@
             <p>Matricule</p>
             <p><?php
            
-            echo $id;
+            echo $idVisiteur;
             ?></p>
             <p>Nom</p>
             <p><?php
             
-            echo $nom;
+            echo $nomVisiteur;
             ?></p>
             <h3>Mois</h3>
             <p><?php
             
-            echo $d;
+            echo $mois;
             ?>
             </p>
-            
+        <p>Etat <?php 
+        echo $fiche['id_Etat'];
+        ?>
+        </p>
         </div>
 
         <div>
@@ -47,7 +50,7 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <th scope ="row">Nuitée</th>
+                        <th scope ="row">   
                         <td> <input type="number" name = "nuite"></td>
                         <td>80.00</td>
                         <td><?php

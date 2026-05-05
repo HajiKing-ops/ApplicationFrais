@@ -1,24 +1,67 @@
 <?php
 require_once 'app/Config/config.php';
+require_once 'app/Config/database.php';
 require_once 'app/Config/session.php';
+require_once 'app/Models/ficheFraisModel.php';
+require_once 'app/Models/fraisForfaitModel.php';
+require_once 'app/Models/fraisHorsForfaitModel.php';
+
 require_login();
 require_role(ROLE_VISITEUR);
 
- $id = $_SESSION['user_id'];
- $nom = $_SESSION['user_name'];
- $d = date('ym');
+ $idVisiteur = $_SESSION['user_id'];
+ $nomVisiteur = $_SESSION['user_name'];
+ $mois = date('Ym');
 
- if (!empty($_POST['nuite']))
-    {
-    $p = $_POST['nuite'];
-    $p = $p * 80;
-    }
 
-if (!empty($_POST['repas_midi']))
+ $model = new FicheFraisModel($pdo);
+ $frias = new fraisForfaitModel($pdo);
+ $FraisHorforfait = new FraisHorsForfaitModel($pdo); 
+
+ $fiche = $model -> getFicheDuMois($idVisiteur,$mois);
+ if($fiche === null)
     {
-    $rp_m = $_POST['repas_midi'];
-    $rp_m = $rp_m * 29;                 
+        $model -> createfiche($idVisiteur,$mois);
+        $frias -> initforfaits($idVisiteur,$mois);
     }
+    if($_SERVER['REQUEST_METHOD'] === 'POST')
+        {
+            if($_POST['action'] === 'updateForfaits')
+                {
+                    $quantites = $_POST['quantites'];
+                    foreach ($quantites as $idForfait => $quantite)
+                    {
+                        $frias -> updateQuantite($idVisiteur,$mois,$idForfait,$quantite);
+                    }
+                    
+                }
+
+     
+            if($_POST['action'] === 'addHorsForfait')           {
+                    $date = $_POST['date'];
+                    $libelle = $_POST['libelle'];
+                    $montant = $_POST['montant'];
+                    if(empty($date) || empty($libelle) || empty($montant))
+                        {
+                            $error = "Tous les champs sont obligatoires";
+                        }
+                    $FraisHorforfait -> addHorsForfait($idVisiteur, $mois, $date, $libelle, $montant);
+                }
+
+            if($_POST['action'] === 'deleteHorsForfait')
+            {
+                $id = $_POST['id'];
+
+                $FraisHorforfait -> deleteHorsForfait($id, $idVisiteur);
+
+
+            }
+
+        }
+    $forfaits = $frias -> getForfait($idVisiteur, $mois);
+    $horsforfaits = $FraisHorforfait -> getHorsForfait($idVisiteur, $mois);
+
+
 
 
 require_once 'app/View/saisirFrais.php';
