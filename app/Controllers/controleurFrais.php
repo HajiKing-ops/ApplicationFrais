@@ -59,9 +59,7 @@ require_role(ROLE_VISITEUR);
 
         }
     $forfaits = $frias -> getForfait($idVisiteur, $mois);
-    $horsforfaits = $FraisHorforfait -> getHorsForfait($idVisiteur, $mois);
-
-
+    $horsForfaits = $FraisHorforfait -> getHorsForfait($idVisiteur, $mois);
 
 
 require_once 'app/View/saisirFrais.php';

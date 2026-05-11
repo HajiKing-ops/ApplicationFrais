@@ -37,6 +37,7 @@
         </p>
         </div>
         <form action="index.php?page=saisirFrais" METHOD="POST">
+            <input type="hidden" name="action" value="updateForfaits">
             <div>
                 <table>
                     <thead>
@@ -48,9 +49,9 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach($horsForfait as $forfait):?>
+                        <?php foreach($forfaits as $forfait):?>
                         <tr>
-                            <td><?= htmlspecialchars($forfait['libelle']) ?>?</td>
+                            <td><?= htmlspecialchars($forfait['libelle']) ?></td>
                             <td>
                                 <input type="number" name="quantites[<?= $forfait['id'] ?>]"
                                 value="<?= $forfait['quantite'] ?>" >
@@ -60,42 +61,47 @@
                                 echo $forfait['quantite'] *  $forfait['montant_fixe'] ;
                             ?></td>
                         </tr>
-                        <?php endforeach?>
+                        <?php endforeach;?>
                     </tbody>
-                    <input type="hidden" name="action" value="updateForfaits">
-                    <button type ="submit" name="Enregistrer">Enregistrer</button>
                 </table>
+                <button type ="submit" name="Enregistrer">Enregistrer</button>
             </div>
         </form>
-            <form action="index.php?page=saisirFrais" METHOD="POST">
+            <form action ="index.php?page=saisirFrais" method="POST">
+                <input type="text" name ="date">
+                <input type="text" name="libelle">
+                <input type="text" name="montant">
+                <input type="hidden" name="action" value ="addHorsForfait">
+                <button type="submit">addHorsForfait</button>
+            </form>
+            
                 <h1>Autre Frais</h1>
                 <table>
                     <thead>
-                        <th scope="col">Date</th>
-                        <th scope="col">Libellé</th>
-                        <th scope="col">Montant</th>
+                        <tr>
+                            <th scope="col">Date</th>
+                            <th scope="col">Libellé</th>
+                            <th scope="col">Montant</th>
+                            <th scope="col">Action</th>
+                        </tr>
                     </thead>
                     <tbody>
-                        <?php foreach($forfaits as $hf):?>
+                        <?php foreach($horsForfaits as $hf):?>
                             <tr>
-                                <td><?= htmlspecialchars($hf['date']) ?>?</td>
-                                <td><?= htmlspecialchars($hf['libelle']) ?>?</td>
-                                <td><?= htmlspecialchars($hf['montant_paye']) ?>?</td>
+                                <td><?= htmlspecialchars($hf['date_']) ?></td>
+                                <td><?= htmlspecialchars($hf['libelle']) ?></td>
+                                <td><?= htmlspecialchars($hf['montant_paye']) ?></td>
+                                <td>
+                                    <form action="index.php?page=saisirFrais" method="POST">
+                                        <input type="hidden" name="action" value ="deleteHorsForfait">
+                                        <input type="hidden" name="id" value="<?= htmlspecialchars($hf['id'])?>">
+                                        <button type ="submit" name="delete">Delete</button>
+                                    </form>
+                                </td>
                             </tr>
-                        <?php endforeach?>
-                    </tbody>
-                    <input type="hidden" name="action" value ="deleteHorsForfait">
-                    <input type="hidden" name="id" value="THE_HF_ID">
-                    <button type ="submit" name="delete">Delete</button>
+                        <?php endforeach;?>
                     </tbody>
                 </table>
             
-            </form>
 </body>
 </html>
-
-
-ETAT DE FRAIS ENGAGES
-
-
-
