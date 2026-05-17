@@ -9,4 +9,11 @@ define('STATE_VALIDATED', 3);
 define('STATE_PAYMENT_PENDING', 4);
 define('STATE_REIMBURSED', 5);
 
+define('ETAT_LABELS', [
+    STATE_CREATE => 'Créée',
+    STATE_CLOSED => 'Clôturée',
+    STATE_VALIDATED => 'Validée',
+    STATE_PAYMENT_PENDING => 'Mise en paiement',
+    STATE_REIMBURSED => 'Remboursée'
+]);
 ?>

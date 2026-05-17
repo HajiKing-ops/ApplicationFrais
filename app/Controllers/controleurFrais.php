@@ -12,18 +12,21 @@ require_role(ROLE_VISITEUR);
  $idVisiteur = $_SESSION['user_id'];
  $nomVisiteur = $_SESSION['user_name'];
  $mois = date('Ym');
-
+ $moisPrecedent = date('Ym', strtotime('first day of last month'));
 
  $model = new FicheFraisModel($pdo);
  $frias = new fraisForfaitModel($pdo);
  $FraisHorforfait = new FraisHorsForfaitModel($pdo); 
-
- $fiche = $model -> getFicheDuMois($idVisiteur,$mois);
+ 
+ $fiche = $model -> closePreviousMois($idVisiteur,$moisPrecedent);
+   $fiche = $model -> getFicheDuMois($idVisiteur,$mois);
+   
  if($fiche === null)
     {
         $model -> createfiche($idVisiteur,$mois);
         $frias -> initforfaits($idVisiteur,$mois);
     }
+    $fiche = $model -> getFicheDuMois($idVisiteur,$mois);
     if($_SERVER['REQUEST_METHOD'] === 'POST')
         {
             if($_POST['action'] === 'updateForfaits')
@@ -44,8 +47,10 @@ require_role(ROLE_VISITEUR);
                     if(empty($date) || empty($libelle) || empty($montant))
                         {
                             $error = "Tous les champs sont obligatoires";
+                        }else {
+                            $FraisHorforfait -> addHorsForfait($idVisiteur, $mois, $date, $libelle, $montant);
                         }
-                    $FraisHorforfait -> addHorsForfait($idVisiteur, $mois, $date, $libelle, $montant);
+                    
                 }
 
             if($_POST['action'] === 'deleteHorsForfait')

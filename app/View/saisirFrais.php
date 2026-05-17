@@ -32,7 +32,7 @@
             ?>
             </p>
         <p>Etat <?php 
-        echo $fiche['id_Etat'];
+        echo ETAT_LABELS[$fiche['id_Etat']];
         ?>
         </p>
         </div>

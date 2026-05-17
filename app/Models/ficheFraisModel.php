@@ -57,6 +57,16 @@ class FicheFraisModel {
 
     }
 
+    public function getListeMois($idVisiteur)
+    {
+        $req="select mois from fiche_frais where id_visiteur = :idVisiteur order by mois desc";
+        $stmt = $this -> pdo -> prepare($req);
+        $stmt -> bindParam(":idVisiteur", $idVisiteur);
+        $stmt -> execute();
+        $getmois = $stmt -> fetchAll(PDO::FETCH_ASSOC); // as an arry 
+        return $getmois;
+    } 
+    
 }
 
 ?>

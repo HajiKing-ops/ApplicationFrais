@@ -19,7 +19,10 @@ switch($page)
     case 'listeFichers':
         require_once 'app/View/listeFichers.php';
         break;
-
+    case 'consulterFrais':
+        require_once 'app/Controllers/controleurConsulter.php';
+        break;
+        
     default:
         require_once 'app/Controllers/controleurConnexion.php';
         break;

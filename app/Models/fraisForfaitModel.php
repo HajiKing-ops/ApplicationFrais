@@ -11,7 +11,7 @@ class fraisForfaitModel
     public function getForfait($idVisiteur, $mois)
     {
         
-        $req = "select f.libelle, f.montant_fixe, l.quantite from Frais_forfaitise f, Ligne_frais_Forfait l where l.id_visiteur = :idVisiteur and l.mois = :mois and f.id = l.id_frais ";
+        $req = "select f.libelle,f.id , f.montant_fixe, l.quantite from Frais_forfaitise f, Ligne_frais_Forfait l where l.id_visiteur = :idVisiteur and l.mois = :mois and f.id = l.id_frais ";
         $stmt = $this -> pdo -> prepare($req);
         $stmt -> bindParam(':idVisiteur',$idVisiteur);
         $stmt -> bindParam(':mois', $mois);
