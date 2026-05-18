@@ -19,7 +19,7 @@ require_role(ROLE_VISITEUR);
  $FraisHorforfait = new FraisHorsForfaitModel($pdo); 
  
  $fiche = $model -> closePreviousMois($idVisiteur,$moisPrecedent);
-   $fiche = $model -> getFicheDuMois($idVisiteur,$mois);
+ $fiche = $model -> getFicheDuMois($idVisiteur,$mois);
    
  if($fiche === null)
     {
