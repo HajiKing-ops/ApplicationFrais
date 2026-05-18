@@ -13,5 +13,23 @@ require_role(ROLE_COMPTABLE);
     <h1>Liste des fiches de frais</h1>
     <p>Bonjour <?php echo htmlspecialchars($_SESSION['user_name']); ?>.</p>
     <p>La page comptable est la prochaine étape du projet.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th scope = "col">Visiteur nom</th>
+                <th scope = "col">Mois</th>
+                <th scope = "col">Etat</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="index.php?page=comptable&action=voir&idVisiteur=x&mois=y"><?=htmlspecialchars($ficheDuMois['nom'], $ficheDuMois['prenom']) ?>></a></td>
+                <td><a href="index.php?page=comptable&action=voir&idVisiteur=x&mois=y"><?=htmlspecialchars($ficheDuMois['mois']) ?>></a></td>
+                <td><a href="index.php?page=comptable&action=voir&idVisiteur=x&mois=y"><?=htmlspecialchars(ETAT_LABELS[$ficheDuMois['id_Etat']]) ?>></a></td>
+            </tr>
+        </tbody>
+    </table>
 </body>
 </html>
+

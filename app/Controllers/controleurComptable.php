@@ -51,7 +51,7 @@ switch ($action):
         break;
     
     case 'paiment':
-        $modelComptable -> getFichesValidees();
+        $fichesValidees = $modelComptable -> getFichesValidees();
         header('Location: index.php?page=comptable&action=paiement');
         exit;
 
