@@ -4,6 +4,9 @@ require_once 'app/Config/database.php';
 require_once 'app/Config/config.php';
 require_once 'app/Config/session.php';
 
+
+/*login*/
+
 function redirect_after_login($role)
 {
     if ($role == ROLE_VISITEUR)
@@ -26,6 +29,9 @@ if( is_logged_in())
         {
             require_once 'app/View/connexion/formulaireConnexion.php';
         }
+
+
+
 
 function control($pdo)
 {
@@ -57,5 +63,8 @@ function control($pdo)
 
     redirect_after_login($_SESSION['user_role']);
 }
+
+
+
 
 ?>

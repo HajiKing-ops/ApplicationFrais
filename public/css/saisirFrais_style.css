@@ -1,0 +1,111 @@
+body {
+    font-family: Arial, sans-serif;
+
+    margin: 30px;
+
+    background-color: #f5f5f5;
+}
+
+
+/* HEADER */
+
+.header {
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    color: #2c4f73;
+}
+
+
+/* VISITEUR */
+
+.hero {
+    background-color: white;
+
+    border: 1px solid #ccc;
+
+    padding: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+/* SECTIONS */
+
+.section {
+    background-color: white;
+
+    border: 1px solid #ccc;
+
+    padding: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+/* TITLES */
+
+h2 {
+    color: #2c4f73;
+}
+
+
+/* TABLE */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-bottom: 15px;
+}
+
+th {
+    background-color: #2c4f73;
+
+    color: white;
+
+    padding: 10px;
+
+    text-align: left;
+}
+
+td {
+    border: 1px solid #ccc;
+
+    padding: 10px;
+}
+
+
+/* INPUTS */
+
+input {
+    padding: 6px;
+
+    margin: 5px;
+}
+
+
+/* BUTTONS */
+
+button {
+    padding: 7px 12px;
+
+    margin: 5px;
+
+    background-color: #2c4f73;
+
+    color: white;
+
+    border: none;
+
+    cursor: pointer;
+}
+
+
+/* DELETE BUTTON */
+
+button[name="delete deconnexion"] {
+    background-color: #b33a3a;
+}

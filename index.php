@@ -22,7 +22,11 @@ switch($page)
     case 'consulterFrais':
         require_once 'app/Controllers/controleurConsulter.php';
         break;
-        
+
+    case 'deconnexion':
+        require_once 'app/Controllers/controleurDeconnexion.php';
+        break;
+
     default:
         require_once 'app/Controllers/controleurConnexion.php';
         break;

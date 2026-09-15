@@ -95,16 +95,6 @@ php -S localhost:8000
 http://localhost:8000
 ```
 
----
-
-## Test Credentials
-
-| Role | Login | Password |
-|---|---|---|
-| Visiteur | cbeau | mmdp |
-| Comptable | mdupont | mmdp |
-
----
 
 ## Project Status
 
