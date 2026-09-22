@@ -14,6 +14,17 @@ class comptableModel{
         $allFiche = $stmt -> fetchAll(PDO::FETCH_ASSOC);
         return $allFiche;
     }
+    
+    public function getFichesByIdMois($idVisiteur, $mois)
+    {
+        $req= "select * from fiche_frais where id_visiteur = :idVisiteur and mois = :mois";
+        $stmt = $this -> pdo -> prepare($req);
+        $stmt -> bindParam(":idVisiteur", $idVisiteur);
+        $stmt -> bindParam(":mois", $mois);
+        $stmt -> executer();
+        $Fiche = $stmt -> fetch(PDO::FETCH_ASSOC);
+        return $Fiche; 
+    }
 
     public function validerFiche($idVisiteur, $mois)
     {

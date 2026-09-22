@@ -29,11 +29,11 @@ switch ($action):
     case 'voir':
         $mois = $_GET['mois'];
         $idVisiteur = $_GET['user_id'];
-        $ficheDuMois = $modelComptable -> getFichesAValider();
+        $ficheDuMois = $modelComptable -> getFichesByIdMois($idVisiteur, $mois);
         $forfaits = $modelForfait -> getForfait($idVisiteur, $mois);
         $horforfaits = $modelHorsForfait -> getHorsForfait($idVisiteur, $mois);
         require_once 'app/View/validerFiche.php';
-        break;
+        break; 
     
     case 'valider': 
         $idVisiteur = $_POST['user_id'];
@@ -59,7 +59,7 @@ switch ($action):
         $nouvelEtat = STATE_PAYMENT_PENDING;
         $modelComptable -> changeEtat($idVisiteur, $mois, $nouvelEtat);
         header('Location: index.php?page=comptable&action=paiement');
-        exit;
+        exit; 
         break;
 
     case 'rembourser':
@@ -71,4 +71,5 @@ switch ($action):
     default:
         header('Location: index.php?page=comptable&action=liste');
         exit;
+    endswitch;
 ?>

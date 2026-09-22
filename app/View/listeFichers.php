@@ -12,7 +12,7 @@ require_role(ROLE_COMPTABLE);
 <body>
     <h1>Liste des fiches de frais</h1>
     <p>Bonjour <?php echo htmlspecialchars($_SESSION['user_name']); ?>.</p>
-    <p>La page comptable est la prochaine étape du projet.</p>
+    <p>La page comptable est la prochaine étape du projet</p>
 
     <table>
         <thead>
@@ -23,13 +23,19 @@ require_role(ROLE_COMPTABLE);
             </tr>
         </thead>
         <tbody>
+            <?php foreach ($ficheDuMois as $data): ?>
             <tr>
-                <td><a href="index.php?page=comptable&action=voir&idVisiteur=x&mois=y"><?=htmlspecialchars($ficheDuMois['nom'], $ficheDuMois['prenom']) ?>></a></td>
-                <td><a href="index.php?page=comptable&action=voir&idVisiteur=x&mois=y"><?=htmlspecialchars($ficheDuMois['mois']) ?>></a></td>
-                <td><a href="index.php?page=comptable&action=voir&idVisiteur=x&mois=y"><?=htmlspecialchars(ETAT_LABELS[$ficheDuMois['id_Etat']]) ?>></a></td>
+                <td><a href="index.php?page=comptable&action=voir&user_id=$data['id_visiteur']&mois=$data['mois']"><?=htmlspecialchars($data['nom'].$data['prenom']) ?>></a></td>
+                <td><a href="index.php?page=comptable&action=voir&user_id=$data['id_visiteur']&mois=$data['mois']"><?=htmlspecialchars($data['mois']) ?>></a></td>
+                <td><a href="index.php?page=comptable&action=voir&user_id=$data['id_visiteur']&mois=$data['mois']"><?=htmlspecialchars(ETAT_LABELS[$data['id_Etat']]) ?>></a></td>
             </tr>
-        </tbody>
+            <?php endforeach; ?>
+        </tbody>    
     </table>
+
+    <form action="index.php?page=deconnexion" method="POST">
+         <button>Disconnect </button>
+    </form>
 </body>
 </html>
 

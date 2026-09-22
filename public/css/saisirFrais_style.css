@@ -106,6 +106,6 @@ button {
 
 /* DELETE BUTTON */
 
-button[name="delete deconnexion"] {
+button[name="delete"] {
     background-color: #b33a3a;
 }
