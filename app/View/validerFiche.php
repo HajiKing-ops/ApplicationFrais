@@ -16,15 +16,16 @@
         </thead>
         <tbody>
             <tr>
-                 <td><?= htmlspecialchars($ficheDuMois['nom'], $ficheDuMois['prenom']) ?></td>
+                 <td><?= $ficheDuMois['nom'], $ficheDuMois['prenom'] ?></td>
                  <td><?= htmlspecialchars($ficheDuMois['mois']) ?></td>
                  <td><?= htmlspecialchars(ETAT_LABELS[$ficheDuMois['id_Etat']]) ?></td>
             </tr>
         </tbody>
     </table>
-     <form action="" METHOD="POST">
-            <input type="hidden" name="action" value="updateForfaits">
+     <form action="index.php?page=comptable&action=updateForfaits" METHOD="POST">
             <div>
+                <input type="hidden" name="user_id" value="<?= htmlspecialchars($ficheDuMois['id_visiteur']) ?>">
+                <input type="hidden" name="mois" value="<?= htmlspecialchars($ficheDuMois['mois']) ?>">
                 <table>
                     <thead>
                         <tr>
@@ -53,6 +54,7 @@
                 <button type ="submit" name="Enregistrer">Enregistrer</button>
             </div>
         </form>
+       
             <table>
                     <thead>
                         <tr>
@@ -69,22 +71,30 @@
                                 <td><?= htmlspecialchars($hf['libelle']) ?></td>
                                 <td><?= htmlspecialchars($hf['montant_paye']) ?></td>
                                 <td>
-                                <input type="hidden" name="id" value="<?= htmlspecialchars($hf['id'])?>">
-                                <button type ="submit" name="refuse">Refuse</button>
-                                    
+                                    <form method="POST" action="index.php?page=comptable&action=refuseHF">
+                                        <input type="hidden" name="id" value="<?= htmlspecialchars($hf['id'])?>">
+                                        <input type="hidden" name="user_id" value="<?= htmlspecialchars($ficheDuMois['id_visiteur']) ?>">
+                                        <input type="hidden" name="mois" value="<?= htmlspecialchars($ficheDuMois['mois']) ?>">
+                                        <button type="submit">Refuse</button>
+                                    </form> 
                                 </td>
                             </tr>
                         <?php endforeach;?>
                     </tbody>
                 </table>
+            <form action="index.php?page=comptable&action=valider" METHOD="POST">
+                <input type="hidden" name="user_id" value="<?= htmlspecialchars($ficheDuMois['id_visiteur']) ?>">
+                <input type="hidden" name="mois" value="<?= htmlspecialchars($ficheDuMois['mois']) ?>">
+                <button type ="submit" >Valider la fiche</button>
 
-            <button type ="submit" name="valider">Valider la fiche</button>
+            </form>
+            <form action="index.php?page=deconnexion" method="POST">
+                <button>Disconnect </button>
+            </form>
+            <form action="index.php?page=comptable&action=paiement" METHOD="POST">
+                <button type ="submit" >Suivi des paiements</button>
+            </form>
+            
 </body>
 </html>
 
-
-
-
- $forfaits = $req = "select f.libelle,f.id , f.montant_fixe, l.quantite from Frais_forfaitise f, Ligne_frais_Forfait l where l.id_visiteur = :idVisiteur and l.mois = :mois and f.id = l.id_frais ";
-
-  $horforfaits = $req = "select * from ligne_frais_hors_forfait where id_visiteur = :idVisiteur and mois = :mois";

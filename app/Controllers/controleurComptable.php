@@ -15,7 +15,7 @@ $modelFiche = new FicheFraisModel($pdo);
 $modelForfait = new fraisForfaitModel($pdo);
 $modelHorsForfait =  new fraisHorsForfaitModel($pdo);
 
-$action = $_GET['action'];
+$action = $_GET['action'] ?? "liste";
 
 
 
@@ -23,6 +23,7 @@ switch ($action):
 
     case 'liste':
         $ficheDuMois = $modelComptable -> getFichesAValider();
+        //var_dump($ficheDuMois);
         require_once 'app/View/listeFichers.php';
         break;
 
@@ -34,35 +35,51 @@ switch ($action):
         $horforfaits = $modelHorsForfait -> getHorsForfait($idVisiteur, $mois);
         require_once 'app/View/validerFiche.php';
         break; 
-    
+        
+    case 'updateForfaits':
+        $mois = $_POST['mois'];
+        $idVisiteur = $_POST['user_id'];
+        $quantites = $_POST['quantites'];
+        foreach($quantites as $idForfait => $quantite )
+            {
+                $modelForfait -> updateQuantite($idVisiteur,$mois,$idForfait,$quantite);
+            }
+        header('Location: index.php?page=comptable&action=voir&user_id='.$idVisiteur.'&mois='.$mois);
+        exit;
+
+        
     case 'valider': 
         $idVisiteur = $_POST['user_id'];
-        $mois = $_GET['mois'];
+        $mois = $_POST['mois'];
         $modelComptable -> validerFiche($idVisiteur, $mois);        
-        header('Location: index.php?page=comptable&action=liste');
+        header('Location: index.php?page=comptable&action=voir&user_id='.$idVisiteur.'&mois='.$mois);
         exit;
-        break;
+        
 
     case 'refuseHF':
         $id = $_POST['id'];
+        $idVisiteur = $_POST['user_id'];
+        $mois = $_POST['mois'];
         $modelComptable -> refuserHf($id);
-        header('Location: index.php?page=comptable&action=voir&idVisiteur=x&mois=y');
+        header('Location: index.php?page=comptable&action=voir&user_id='.$idVisiteur.'&mois='.$mois);
         exit;
-        break;
     
-    case 'paiment':
+    case 'paiement':
         $fichesValidees = $modelComptable -> getFichesValidees();
-        header('Location: index.php?page=comptable&action=paiement');
-        exit;
+        require_once 'app/View/suivrePaiement.php';
+        break;
 
     case 'mettreEnPaiement':
+        $idVisiteur = $_POST['user_id'];
+        $mois = $_POST['mois'];
         $nouvelEtat = STATE_PAYMENT_PENDING;
         $modelComptable -> changeEtat($idVisiteur, $mois, $nouvelEtat);
-        header('Location: index.php?page=comptable&action=paiement');
-        exit; 
-        break;
+        header('Location: index.php?page=comptable&action=paiement&user_id='.$idVisiteur.'&mois='.$mois);
+        exit;
 
     case 'rembourser':
+        $idVisiteur = $_POST['user_id'];
+        $mois = $_POST['mois'];
         $nouvelEtat = STATE_REIMBURSED;
         $modelComptable -> changeEtat($idVisiteur, $mois, $nouvelEtat);
         header('Location: index.php?page=comptable&action=paiement');

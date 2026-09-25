@@ -14,7 +14,7 @@ function redirect_after_login($role)
             redirect_to_page('saisirFrais');
         }
 
-    redirect_to_page('listeFichers');
+    redirect_to_page('comptable');
 }
 
 if( is_logged_in())

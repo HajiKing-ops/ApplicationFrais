@@ -25,9 +25,9 @@ require_role(ROLE_COMPTABLE);
         <tbody>
             <?php foreach ($ficheDuMois as $data): ?>
             <tr>
-                <td><a href="index.php?page=comptable&action=voir&user_id=$data['id_visiteur']&mois=$data['mois']"><?=htmlspecialchars($data['nom'].$data['prenom']) ?>></a></td>
-                <td><a href="index.php?page=comptable&action=voir&user_id=$data['id_visiteur']&mois=$data['mois']"><?=htmlspecialchars($data['mois']) ?>></a></td>
-                <td><a href="index.php?page=comptable&action=voir&user_id=$data['id_visiteur']&mois=$data['mois']"><?=htmlspecialchars(ETAT_LABELS[$data['id_Etat']]) ?>></a></td>
+                <td><a href="index.php?page=comptable&action=voir&user_id=<?=htmlspecialchars($data['id_visiteur'])?>&mois=<?=htmlspecialchars($data['mois'])?>"><?=htmlspecialchars($data['nom']." ".$data['prenom']) ?>></a></td>
+                <td><a href="index.php?page=comptable&action=voir&user_id=<?=htmlspecialchars($data['id_visiteur'])?>&mois=<?=htmlspecialchars($data['mois'])?>"><?=htmlspecialchars($data['mois']) ?>></a></td>
+                <td><a href="index.php?page=comptable&action=voir&user_id=<?=htmlspecialchars($data['id_visiteur'])?>&mois=<?=htmlspecialchars($data['mois'])?>"><?=htmlspecialchars(ETAT_LABELS[$data['id_Etat']]) ?>></a></td>
             </tr>
             <?php endforeach; ?>
         </tbody>    

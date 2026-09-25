@@ -16,8 +16,8 @@ switch($page)
         require_once 'app/Controllers/controleurFrais.php';
         break;
 
-    case 'listeFichers':
-        require_once 'app/View/listeFichers.php';
+    case 'comptable':
+        require_once 'app/Controllers/controleurComptable.php';
         break;
     case 'consulterFrais':
         require_once 'app/Controllers/controleurConsulter.php';

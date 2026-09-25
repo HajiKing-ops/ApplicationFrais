@@ -17,11 +17,11 @@ class comptableModel{
     
     public function getFichesByIdMois($idVisiteur, $mois)
     {
-        $req= "select * from fiche_frais where id_visiteur = :idVisiteur and mois = :mois";
+        $req= "select f.*, v.nom, v.prenom from fiche_frais f, visiteur v  where f.id_visiteur = :idVisiteur and mois = :mois and v.id_visiteur = f.id_visiteur";
         $stmt = $this -> pdo -> prepare($req);
         $stmt -> bindParam(":idVisiteur", $idVisiteur);
         $stmt -> bindParam(":mois", $mois);
-        $stmt -> executer();
+        $stmt -> execute();
         $Fiche = $stmt -> fetch(PDO::FETCH_ASSOC);
         return $Fiche; 
     }
@@ -41,7 +41,7 @@ class comptableModel{
     
     public function refuserHf($id)
     {
-        $req ="update ligne_frais_hors_forfait set libelle = concat('REFUSE : ',libelle) where id = :id "; 
+        $req ="update ligne_frais_hors_forfait set libelle = concat('REFUSE : ',libelle) where id = :id AND libelle not like 'REFUSE : %'"; 
         $stmt = $this -> pdo -> prepare($req);
         $stmt ->bindParam(':id',$id);
         $stmt -> execute();
