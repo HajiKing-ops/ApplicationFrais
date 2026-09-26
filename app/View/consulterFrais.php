@@ -6,8 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>GSB - État de frais</title>
-
-    <link rel="stylesheet" href="public/assets/css/consulter_style.css">
+    <link rel="stylesheet" href="public/css/consulter_style.css">
 </head>
 
 <body>
@@ -25,6 +24,21 @@
         </p>
 
     </header>
+    <nav class="visitor-nav">
+
+    <a href="index.php?page=saisirFrais">
+        Saisir mes frais
+    </a>
+
+    <a href="index.php?page=consulterFrais">
+        Consulter mes frais
+    </a>
+
+    <form action="index.php?page=deconnexion" method="POST">
+        <button type="submit">Déconnexion</button>
+    </form>
+
+</nav>
 
 
     <!-- CHOIX DU MOIS -->
@@ -241,7 +255,7 @@
             </div>
 
         </section>
-
+ 
 
     <?php endif; ?>
 

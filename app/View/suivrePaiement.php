@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Suivre Paiment</title>
+    <link rel="stylesheet" href="public/css/suivrePaiement_style.css">
 </head>
 <body>
     <table>
@@ -31,11 +32,13 @@
                         <form action="index.php?page=comptable&action=mettreEnPaiement" method="POST">
                             <input type="hidden" name="user_id" value="<?= htmlspecialchars($FV['id_visiteur']) ?>">
                             <input type="hidden" name="mois" value="<?= htmlspecialchars($FV['mois']) ?>">
+                            
                             <button type="submit">Mettre en paiement</button>
                         </form>
                         <?php elseif ($FV['id_Etat'] == 4) : ?>
                         <form action="index.php?page=comptable&action=rembourser" method="POST">
                             <input type="hidden" name="user_id" value="<?= htmlspecialchars($FV['id_visiteur']) ?>">
+                            
                             <input type="hidden" name="mois" value="<?= htmlspecialchars($FV['mois']) ?>">
                             <button>rembourser</button>
                         </form>

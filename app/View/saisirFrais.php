@@ -257,13 +257,20 @@
 
     </section>
     <section>
+        <form action="index.php?page=consulterFrais" method="POST">
+            
+            <Button>Consulter mes frais</Button>
+                                    
+        </form>
         <form action="index.php?page=deconnexion" method="POST">
             
                 <Button>Disconnect</Button>
                 
                                     
         </form>
+
     </section>
+    
 
 
 </body>
