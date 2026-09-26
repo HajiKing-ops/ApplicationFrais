@@ -1,0 +1,127 @@
+/* ------------------------------
+   GENERAL
+------------------------------ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+}
+
+
+/* ------------------------------
+   LOGIN FORM
+------------------------------ */
+
+form {
+    width: 100%;
+    max-width: 380px;
+
+    background-color: white;
+    padding: 30px;
+
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+
+/* ------------------------------
+   LABELS
+------------------------------ */
+
+label {
+    font-weight: bold;
+}
+
+
+/* ------------------------------
+   INPUTS
+------------------------------ */
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+
+    margin-top: 6px;
+
+    border: 1px solid #bbb;
+    border-radius: 5px;
+
+    font-size: 14px;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #2c6e9b;
+}
+
+
+/* ------------------------------
+   BUTTON
+------------------------------ */
+
+button {
+    width: 100%;
+
+    padding: 10px;
+    margin-top: 10px;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: #2c6e9b;
+    color: white;
+
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #215576;
+}
+
+
+/* ------------------------------
+   ERROR MESSAGE
+------------------------------ */
+
+form p {
+    padding: 10px;
+
+    background-color: #f8d7da;
+    color: #842029;
+
+    border: 1px solid #f5c2c7;
+    border-radius: 5px;
+
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+
+/* ------------------------------
+   MOBILE
+------------------------------ */
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 20px;
+    }
+
+    form {
+        padding: 20px;
+    }
+}
