@@ -51,7 +51,11 @@ switch ($action):
     case 'valider': 
         $idVisiteur = $_POST['user_id'];
         $mois = $_POST['mois'];
-        $modelComptable -> validerFiche($idVisiteur, $mois);        
+        $totalForfait =  $modelForfait -> calculateTotalForfait($idVisiteur, $mois);
+        $totalHorForfait =  $modelHorsForfait -> calculateTotalHorForfait($idVisiteur, $mois);
+        $total = $totalForfait + $totalHorForfait;
+        $modelComptable -> updateMontantValide($idVisiteur, $mois, $total);
+        $modelComptable -> validerFiche($idVisiteur, $mois);
         header('Location: index.php?page=comptable&action=voir&user_id='.$idVisiteur.'&mois='.$mois);
         exit;
         
@@ -72,16 +76,18 @@ switch ($action):
     case 'mettreEnPaiement':
         $idVisiteur = $_POST['user_id'];
         $mois = $_POST['mois'];
+        $currentState = STATE_VALIDATED;
         $nouvelEtat = STATE_PAYMENT_PENDING;
-        $modelComptable -> changeEtat($idVisiteur, $mois, $nouvelEtat);
-        header('Location: index.php?page=comptable&action=paiement&user_id='.$idVisiteur.'&mois='.$mois);
+        $modelComptable -> changeEtat($idVisiteur, $mois, $nouvelEtat,$currentState);
+        header('Location: index.php?page=comptable&action=paiement');
         exit;
 
     case 'rembourser':
         $idVisiteur = $_POST['user_id'];
         $mois = $_POST['mois'];
+        $currentState = STATE_PAYMENT_PENDING;
         $nouvelEtat = STATE_REIMBURSED;
-        $modelComptable -> changeEtat($idVisiteur, $mois, $nouvelEtat);
+        $modelComptable -> changeEtat($idVisiteur, $mois, $nouvelEtat, $currentState);
         header('Location: index.php?page=comptable&action=paiement');
         exit;
 
