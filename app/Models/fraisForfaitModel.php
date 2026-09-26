@@ -18,9 +18,30 @@ class fraisForfaitModel
         $stmt -> execute();
         $res = $stmt -> fetchAll();
         return $res;
-
-
     }
+
+    public function calculateTotalForfait($idVisiteur, $mois)
+    {
+        $query  = "select sum(l.quantite *f.montant_fixe ) as total  
+                    from frais_forfaitise f, ligne_frais_forfait l  
+                    where l.id_visiteur =:idVisiteur 
+                    and l.mois =:mois 
+                    and f.id = l.id_frais";
+        $stmt = $this -> pdo -> prepare($query);
+        $stmt -> bindParam(":idVisiteur",$idVisiteur);
+        $stmt -> bindParam(":mois",$mois);
+        $stmt -> execute();
+        $result = $stmt -> fetch(PDO::FETCH_ASSOC);
+        $result = $result['total'];
+        if ($result === null)
+            {
+                return 0;
+            }
+        return $result;
+    }
+    
+
+    
     public function updateQuantite($idVisiteur,$mois,$idForfait,$quantite)
     {
         $req = "update Ligne_Frais_Forfait set quantite  = :quantite where id_visiteur = :idVisiteur and mois = :mois and id_frais = :idForfait";
@@ -53,6 +74,10 @@ class fraisForfaitModel
 
             }
     }
+
+   
+
+
 
 }
 

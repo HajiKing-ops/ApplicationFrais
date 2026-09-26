@@ -8,7 +8,7 @@ class FicheFraisModel {
     }
     public function getFicheDuMois($idVisiteur, $mois)
     {
-    $req ="SELECT * FROM fiche_frais WHERE id_visiteur = :idVisiteur and  mois = :mois"  ;
+    $req ="SELECT * FROM fiche_frais WHERE id_visiteur = :idVisiteur and  mois = :mois ";
             $stmt = $this -> pdo -> prepare($req);
             $stmt -> bindParam(":idVisiteur",$idVisiteur);
             $stmt -> bindParam(":mois",$mois);
@@ -44,6 +44,8 @@ class FicheFraisModel {
         $stmt -> bindParam(":date_modif",$date_modif);
         $stmt -> execute();
     }
+
+     
 
     public function closePreviousMois($idVisiteur, $moisPrecedent)
     {

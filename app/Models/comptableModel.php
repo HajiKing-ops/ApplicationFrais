@@ -26,9 +26,19 @@ class comptableModel{
         return $Fiche; 
     }
 
+    public function updateMontantValide($idVisiteur, $mois, $total)
+    {
+        $req = "update fiche_frais set montant_valide = :total where id_visiteur =:idVisiteur and mois =:mois";
+        $stmt = $this -> pdo -> prepare($req);
+        $stmt -> bindParam(":idVisiteur", $idVisiteur);
+        $stmt -> bindParam(":mois", $mois);
+        $stmt -> bindParam(":total", $total);
+        $stmt -> execute();
+    }
+
     public function validerFiche($idVisiteur, $mois)
     {
-        $req= "update fiche_frais set id_Etat = 3, date_modif = :date_modif  where id_visiteur = :idVisiteur and mois = :mois";
+        $req= "update fiche_frais set id_Etat = 3, date_modif = :date_modif  where id_visiteur = :idVisiteur and mois = :mois and id_Etat = 2";
         $date_modif  = date('Y-m-d');
         $stmt = $this -> pdo -> prepare($req);
         $stmt -> bindParam(":idVisiteur",$idVisiteur);
@@ -56,13 +66,14 @@ class comptableModel{
         return $data;
     }
 
-    public function changeEtat($idVisiteur, $mois, $nouvelEtat)
+    public function changeEtat($idVisiteur, $mois, $nouvelEtat, $currentState)
     {
-        $req= "update fiche_frais set id_Etat = :nouvelEtat where id_visiteur = :idVisiteur and mois = :mois";
+        $req= "update fiche_frais set id_Etat = :nouvelEtat where id_visiteur = :idVisiteur and mois = :mois and id_Etat = :currentState";
         $stmt = $this -> pdo -> prepare($req);
         $stmt -> bindParam(":idVisiteur",$idVisiteur);
         $stmt -> bindParam(":mois",$mois);
         $stmt -> bindParam(":nouvelEtat",$nouvelEtat);
+        $stmt -> bindParam(":currentState",$currentState);
         $stmt -> execute();
     }
 

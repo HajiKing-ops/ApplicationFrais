@@ -40,6 +40,24 @@ class FraisHorsForfaitModel{
         
     }
 
+        public function calculateTotalHorForfait($idVisiteur, $mois)
+    {
+        $query = "select sum(montant_paye) as total
+                  from ligne_frais_hors_forfait
+                  where id_visiteur  = :idVisiteur
+                  and mois = :mois
+                  and libelle not like 'REFUSE :%'";
+        $stmt = $this -> pdo -> prepare($query);
+        $stmt -> bindParam(":idVisiteur", $idVisiteur);
+        $stmt -> bindParam(":mois", $mois);
+        $stmt -> execute();
+        $result = $stmt -> fetch(PDO::FETCH_ASSOC);
+        $result = $result['total'];
+        if($result === null) 
+            return 0;
+        return $result;
+    }
+
 }
 
 ?>
