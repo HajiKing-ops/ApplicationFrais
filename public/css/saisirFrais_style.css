@@ -109,3 +109,12 @@ button {
 button[name="delete"] {
     background-color: #b33a3a;
 }
+
+.error {
+    background-color: #ffe5e5;
+    color: #b30000;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}

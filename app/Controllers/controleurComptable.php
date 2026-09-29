@@ -42,7 +42,8 @@ switch ($action):
         $quantites = $_POST['quantites'];
         foreach($quantites as $idForfait => $quantite )
             {
-                $modelForfait -> updateQuantite($idVisiteur,$mois,$idForfait,$quantite);
+                if($quantite >= 0)
+                    $modelForfait -> updateQuantite($idVisiteur,$mois,$idForfait,$quantite);
             }
         header('Location: index.php?page=comptable&action=voir&user_id='.$idVisiteur.'&mois='.$mois);
         exit;

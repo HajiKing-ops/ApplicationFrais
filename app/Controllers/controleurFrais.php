@@ -14,10 +14,14 @@ require_role(ROLE_VISITEUR);
  $mois = date('Ym');
  $moisPrecedent = date('Ym', strtotime('first day of last month'));
 
+ // to check the date that have to be in this month
+ $currentMonth = date('Y-m-d', strtotime('first day of this month'));
+ $nextMonth    = date('Y-m-d', strtotime('first day of next month'));
+
  $model = new FicheFraisModel($pdo);
  $frias = new fraisForfaitModel($pdo);
  $FraisHorforfait = new FraisHorsForfaitModel($pdo); 
- 
+ $error = null;
  $fiche = $model -> closePreviousMois($idVisiteur,$moisPrecedent);
  $fiche = $model -> getFicheDuMois($idVisiteur,$mois);
    
@@ -34,7 +38,12 @@ require_role(ROLE_VISITEUR);
                     $quantites = $_POST['quantites'];
                     foreach ($quantites as $idForfait => $quantite)
                     {
-                        $frias -> updateQuantite($idVisiteur,$mois,$idForfait,$quantite);
+                        if($quantite >= 0)
+                            {
+                                $frias -> updateQuantite($idVisiteur,$mois,$idForfait,$quantite);
+                            }
+                            else
+                                $error = "you can't chose the negitive number";
                     }
                     
                 }
@@ -47,9 +56,14 @@ require_role(ROLE_VISITEUR);
                     if(empty($date) || empty($libelle) || empty($montant))
                         {
                             $error = "Tous les champs sont obligatoires";
-                        }else {
-                            $FraisHorforfait -> addHorsForfait($idVisiteur, $mois, $date, $libelle, $montant);
                         }
+
+                        if(!$date <= $currentMonth || $date >= $nextMonth)
+                        {
+                        
+                        }else {
+                                $FraisHorforfait -> addHorsForfait($idVisiteur, $mois, $date, $libelle, $montant);
+                            }
                     
                 }
 
